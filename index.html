@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página para Mi Novia 💖</title>
+<style>
+body{
+  font-family:Segoe UI,Arial;
+  margin:0;
+  background:url('https://i.postimg.cc/6QdTr1YX/hxa2LkZ.png') no-repeat center center fixed;
+  background-size:cover;
+  text-align:center;
+}
+header{
+  background:#ff99cc;
+  padding:20px;
+  color:white;
+  font-size:24px;
+}
+nav button{
+  margin:10px;
+  padding:10px 20px;
+  border:none;
+  border-radius:12px;
+  background:#ff66b2;
+  color:#fff;
+  cursor:pointer;
+}
+nav button:hover{background:#ff3385}
+section{display:none;padding:20px}
+#juegoContainer{
+  min-height:360px;
+  position: relative;
+  background: rgba(255,255,255,0.7);
+  border-radius:12px;
+  padding:20px;
+  display:flex;flex-direction: column;
+  justify-content:flex-start;
+  align-items:center;
+  margin:20px auto;
+  max-width: 95%;
+  z-index:10;
+}
+#mensajeRomantico{margin-top:20px;font-size:22px;color:#d63384;min-height:40px}
+.botones-puzzle{margin-top:20px;display:none}
+.botones-puzzle button{
+  margin:5px;padding:10px 15px;
+  border:none;border-radius:8px;background:#ff66b2;color:#fff;cursor:pointer;
+}
+.puzzle-board{
+  position:relative;width:300px;height:300px;margin:20px auto;border-radius:8px
+}
+.puzzle-piece{
+  position:absolute;width:100px;height:100px;
+  border:1px solid #eee;border-radius:6px;
+  box-shadow:0 2px 6px rgba(0,0,0,0.15);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background-size:300px 300px;cursor:grab;
+  transition:left 0.3s, top 0.3s
+}
+#momentos{
+  position:relative;
+}
+#momentos .galeria{
+  display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;
+  position:relative;
+}
+#momentos .galeria img{
+  width:200px;border-radius:12px;cursor:pointer;transition:transform .3s;
+  display:none;
+}
+#momentos .galeria img.active{display:block;}
+#momentos .galeria button{
+  position:absolute;top:50%;transform:translateY(-50%);
+  padding:10px;border:none;border-radius:50%;background:rgba(255,102,178,0.7);
+  color:white;font-size:18px;cursor:pointer;
+}
+#momentos .galeria #prevImg{left:-50px;}
+#momentos .galeria #nextImg{right:-50px;}
+#momentos .galeria button:hover{background:#ff3385;}
+.cajon-texto{
+  margin-top:20px;padding:20px;border-radius:12px;
+  background:#ffe6f2;box-shadow:0 0 10px rgba(0,0,0,.1);
+  font-size:18px
+}
+#lightbox{
+  display:none;position:fixed;top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,.8);justify-content:center;align-items:center;
+  flex-direction:column;opacity:0;transition:opacity 0.5s;z-index:100;
+}
+#lightbox.show{display:flex;opacity:1;}
+#lightbox img{max-width:90%;max-height:70%;border-radius:12px;margin-bottom:10px;}
+#lightbox #lightboxText{color:white;font-size:20px;text-align:center;}
+.palabras-lista{
+  margin-top:20px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px
+}
+.palabras-lista span{
+  padding:5px 10px;border-radius:8px;background:#f0f0f0;font-weight:bold
+}
+.grid-letters{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:20px
+}
+.letter-cell{
+  width:40px;height:40px;background:#fff;border:1px solid #ccc;
+  display:flex;align-items:center;justify-content:center;font-weight:bold;
+  cursor:pointer;border-radius:6px;user-select:none;transition:all 0.3s;
+}
+.cajon-palabra{
+  min-height:50px;margin-top:10px;font-size:18px;font-weight:bold;
+  display:flex;gap:2px;justify-content:center;transition:opacity 0.5s;
+  background:#fff0f5;border-radius:12px;padding:10px;
+  width: 90%;
+  max-width: 400px;
+}
+.cajon-palabra.grande{
+  font-size:22px;background:#ffd1dc;color:#c71585;
+  padding:15px 20px;
+}
+.boton-borrar{
+  margin-top:10px;
+  padding:8px 15px;
+  background:#ff66b2;
+  color:white;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+.boton-borrar:hover{background:#ff3385}
+</style>
+</head>
+<body>
+<header>💖 Para Mi Novia 💖</header>
+<nav>
+<button onclick="mostrarSeccion('juegos')">🎮 Juegos</button>
+<button onclick="mostrarSeccion('momentos')">📸 Momentos Bonitos</button>
+<button onclick="mostrarSeccion('canciones')">🎶 Canciones que te dedico</button>
+</nav>
+
+<section id="juegos">
+<h2>🎮 Puzzles de Amor</h2>
+<div id="juegoContainer"></div>
+<div id="mensajeRomantico"></div>
+<div class="botones-puzzle">
+<button onclick="puzzleAnterior()">⬅️ Anterior Puzzle</button>
+<button onclick="puzzleSiguiente()">Siguiente Puzzle ➡️</button>
+</div>
+</section>
+
+<section id="momentos">
+<h2>📸 Nuestros Momentos</h2>
+<div class="galeria">
+<button id="prevImg">⬅️</button>
+<img src="https://i.postimg.cc/HkFTP4Vk/kBesImc.png" alt="El día que te pedi que fueras mi novia, fue un momento tan maravilloso como increible al poder oficializar lo nuestro 🤍✨" class="active">
+<img src="https://i.postimg.cc/rmNcmBgD/3kYWH2c.png" alt="El día que prendimos velitas juntos, nuestro primer diciembre juntos, es algo que me sigue poniendo nervioso de tan solo recordarlo 💓">
+<img src="https://i.postimg.cc/pd8PNhFY/szo3mis.png" alt="El día que fuimos a ver alumbrados, me encanto poder pasar ese ratito contigo y verlos contigo 💕">
+<img src="https://i.postimg.cc/xC2n9fGr/dmk3PlN.png" alt="La boda de tu tía, me sentí como todo un caballero junto a mi princesa, al verte con tu hermoso maquillaje, tu peinado, tus ojos verdes y tu sonrisa, me sentí muy especial">
+<img src="https://i.postimg.cc/4NLfpTGt/pyAKmyq.png" alt="Ese día cuando me llenaste de besos por doquier quería tatuármelos todos y cada uno de ellos, no quería que ese momento acabara">
+<img src="https://i.postimg.cc/X77NZYR4/IyLYJIT.png" alt="Esta foto es graciosa pero no puedo dejar de notar esa forma tan hermosa en la que me miras 💖">
+<img src="https://i.postimg.cc/NGxffHPd/7eDDAvY.png" alt="Mi cumpleaños, mi día más especial y donde lo pude pasar contigo, me regalaste ese hermoso buzo que lo atesoro tanto">
+<img src="https://i.postimg.cc/T12xWtHC/8bdvp1a.png" alt="Tu cumpleaños, que pese a que hubo un malentendido me senti tan especial de la forma en la que siempre me miras, me sostienes recordandome que soy tuyo, que te pertenezco 🤍">
+<button id="nextImg">➡️</button>
+</div>
+<div class="cajon-texto">💕 Aquí puedo escribir lo mucho que significas para mí 💕</div>
+</section>
+
+<section id="canciones">
+<h2>🎶 Playlist para ti</h2>
+<iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/0JRuny22hXJ375lklaH1kP" width="80%" height="380" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"></iframe>
+</section>
+
+<div id="lightbox" onclick="cerrarLightbox()">
+  <img id="lightboxImg" src="">
+  <div id="lightboxText"></div>
+</div>
+
+<script>
+let seccionActual=null;
+function mostrarSeccion(id){
+  if(seccionActual) document.getElementById(seccionActual).style.display='none';
+  document.getElementById(id).style.display='block';
+  seccionActual=id;
+}
+mostrarSeccion('juegos');
+
+// ===== Datos =====
+const palabras=["Amor","Vale","Sebas","Rame","Shi","Ño","Gafitas","Crespos","Lila","Azul","Cachetona","Rojito","Etaño","Libros","Videojuegos","Amorshito","Deseos","Noviembre"];
+const colores=["red","purple","blue","green","gold","orange","deeppink","skyblue","violet","navy","lightgreen","crimson","goldenrod","darkgreen","gray","fuchsia","gold","brown"];
+
+const quizzes = [
+  {pregunta: "¿Me amas? 💘", opciones: ["Ño", "Shi"], correcta:1, mensajes:["Owwwww 😞", "Yupiiii 😻💗"]},
+  {pregunta:"¿Cuál es mi jugo favorito? 🍹", opciones:["Maracuyá","Mora","Guayaba"], correcta:0, mensajes:["¡Shiiii! Maracuyá 🍹","Intenta otra vez, mi amor 💌","Intenta otra vez 💌"]},
+  {pregunta:"¿Cuál es mi animal favorito? 🐒", opciones:["Mono","Perro","Lobo"], correcta:0, mensajes:["¡Shiii! Mono 🐵","Intenta otra vez 💌","Intenta otra vez, mi cielo 💌"]},
+  {pregunta:"¿Cuál es mi comida favorita? 🍕", opciones:["Pizza","TÚ 💖","Hamburguesa"], correcta:1, mensajes:["Shiii, me gusta peeeroo hay algo más","POR SUPUESTO MI AMOR ÑOMIII","Shiii, me gusta pero hay algo más delicioso"]}
+];
+
+const puzzles=[
+  {tipo:'draggable', imagen:'https://i.postimg.cc/jjzYgppM/Whats-App-Image-2025-09-19-at-1-28-19-PM.jpg', mensaje:'Eres la pieza que completa mi corazón 💕'},
+  {tipo:'sopa', mensaje:'Nuestro amor siempre aparece entre las letras ✨'},
+  {tipo:'quiz', mensaje:'¡Correcto! Tú y yo somos la respuesta 💖'}
+];
+
+let puzzleIndex=0;
+
+// ===== Funciones de puzzles =====
+function cargarPuzzle(){
+  document.getElementById('mensajeRomantico').textContent='';
+  document.querySelector('.botones-puzzle').style.display='none';
+  const cont=document.getElementById('juegoContainer'); 
+  cont.innerHTML='';
+  if(puzzleIndex<puzzles.length){
+    const p=puzzles[puzzleIndex];
+    if(p.tipo==='draggable') initDraggablePuzzle(cont,p.imagen,p.mensaje);
+    else if(p.tipo==='sopa') initScramble(cont,p.mensaje);
+    else if(p.tipo==='quiz') initQuiz(cont,p.mensaje);
+  }
+}
+
+function puzzleCompleto(mensaje, imagen=null){
+  const el=document.getElementById('mensajeRomantico');
+  el.textContent='';
+  let i=0, out='';
+  const t=setInterval(()=>{ 
+    out+=mensaje.charAt(i); 
+    el.textContent=out; 
+    i++; 
+    if(i>=mensaje.length){
+      clearInterval(t);
+      if(imagen){
+        const img=document.createElement('img');
+        img.src=imagen;
+        img.style.width='200px';
+        img.style.borderRadius='12px';
+        el.appendChild(document.createElement('br'));
+        el.appendChild(img);
+      }
+    }
+  },40);
+  document.querySelector('.botones-puzzle').style.display='block';
+}
+
+function puzzleAnterior(){ if(puzzleIndex>0){puzzleIndex--; cargarPuzzle();} }
+function puzzleSiguiente(){ if(puzzleIndex<puzzles.length-1){puzzleIndex++; cargarPuzzle();} }
+
+// ===== Draggable puzzle =====
+function initDraggablePuzzle(container,imgSrc,mensaje){
+  const size=3, tile=100;
+  const board=document.createElement('div'); board.className='puzzle-board'; board.style.width=(size*tile)+'px'; board.style.height=(size*tile)+'px';
+  container.appendChild(board);
+
+  let positions=[]; for(let r=0;r<size;r++) for(let c=0;c<size;c++) positions.push({r,c,left:c*tile,top:r*tile});
+  let order=[...Array(size*size).keys()]; do{ order.sort(()=>Math.random()-0.5);} while(order.every((v,i)=>v===i));
+
+  const pieces=[]; for(let i=0;i<size*size;i++){
+    const piece=document.createElement('div'); piece.className='puzzle-piece';
+    const correct= i;
+    const r=Math.floor(correct/size), c=correct%size;
+    piece.dataset.correct = correct;
+    const posIndex = order.indexOf(i);
+    const {left,top} = positions[posIndex];
+    piece.style.left=left+'px'; piece.style.top=top+'px';
+    piece.style.backgroundImage=`url(${imgSrc})`;
+    piece.style.backgroundPosition = `-${c*tile}px -${r*tile}px`;
+    piece.style.width=tile+'px'; piece.style.height=tile+'px';
+    board.appendChild(piece);
+    pieces.push({el:piece, currIndex: posIndex});
+  }
+
+  function nearestIndex(left,top){const col=Math.round(left/tile); const row=Math.round(top/tile); const c=Math.max(0,Math.min(size-1,col)); const r=Math.max(0,Math.min(size-1,row)); return r*size+c;}
+
+  let dragging=null;
+  pieces.forEach(pObj=>{
+    const el=pObj.el;
+    el.addEventListener('pointerdown', e=>{e.preventDefault(); el.setPointerCapture(e.pointerId); dragging = {obj:pObj, startX:e.clientX, startY:e.clientY, origLeft:parseInt(el.style.left), origTop:parseInt(el.style.top)}; el.style.zIndex=1000;});
+    el.addEventListener('pointermove', e=>{if(!dragging || dragging.obj.el!==el) return; const dx=e.clientX-dragging.startX; const dy=e.clientY-dragging.startY; el.style.left=(dragging.origLeft+dx)+'px'; el.style.top=(dragging.origTop+dy)+'px';});
+    el.addEventListener('pointerup', e=>{
+      if(!dragging || dragging.obj.el!==el) return;
+      el.releasePointerCapture(e.pointerId);
+      const left=parseInt(el.style.left), top=parseInt(el.style.top);
+      const targetIdx=nearestIndex(left,top);
+      const occupant=pieces.find(p=>p.currIndex===targetIdx && p.el!==el);
+      const dragged=dragging.obj;
+      if(occupant){ const temp=occupant.currIndex; occupant.currIndex=dragged.currIndex; dragged.currIndex=temp;
+        occupant.el.style.left=((occupant.currIndex%size)*tile)+'px'; occupant.el.style.top=(Math.floor(occupant.currIndex/size)*tile)+'px';
+      } else { dragged.currIndex=targetIdx; }
+      el.style.left=((dragged.currIndex%size)*tile)+'px'; el.style.top=(Math.floor(dragged.currIndex/size)*tile)+'px';
+      el.style.zIndex=1;
+      dragging=null;
+      const allCorrect=pieces.every(p=>parseInt(p.el.dataset.correct)===p.currIndex);
+      if(allCorrect) puzzleCompleto("¡Completaste el puzzle! 💖", imgSrc);
+    });
+  });
+}
+
+// ===== Scramble con letras y botón borrar (funcional) =====
+function initScramble(container,mensaje){
+  container.innerHTML='';
+
+  const listaPalabras=document.createElement('div'); 
+  listaPalabras.className='palabras-lista';
+  palabras.forEach((p,i)=>{
+    const span=document.createElement('span'); 
+    span.textContent=p; 
+    span.dataset.index=i; 
+    listaPalabras.appendChild(span);
+  });
+  container.appendChild(listaPalabras);
+
+  const pool=document.createElement('div'); pool.className='grid-letters';
+  container.appendChild(pool);
+
+  const cajon=document.createElement('div'); cajon.className='cajon-palabra';
+  container.appendChild(cajon);
+
+  const botonBorrar=document.createElement('button'); 
+  botonBorrar.className='boton-borrar';
+  botonBorrar.textContent='Borrar ✖';
+  container.appendChild(botonBorrar);
+
+  let indicePalabra=0;
+  let palabraActual='';
+
+  function mezclarLetras(){
+    pool.innerHTML='';
+    let letras=palabraActual.toUpperCase().split('');
+    letras.sort(()=>Math.random()-0.5);
+    letras.forEach(l=>{
+      const letraDiv=document.createElement('div'); 
+      letraDiv.className='letter-cell'; 
+      letraDiv.textContent=l; 
+      pool.appendChild(letraDiv);
+
+      letraDiv.addEventListener('click',()=>{
+        cajon.textContent+=letraDiv.textContent;
+        letraDiv.style.visibility='hidden';
+        if(cajon.textContent===palabraActual.toUpperCase()){
+          cajon.style.opacity='0';
+          const spanWord=listaPalabras.querySelector(`span[data-index='${indicePalabra}']`);
+          spanWord.style.textDecoration='underline';
+          spanWord.style.color=colores[indicePalabra % colores.length];
+          indicePalabra++;
+          setTimeout(()=>{
+            cajon.style.opacity='1';
+            nuevaPalabra();
+          },500);
+        }
+      });
+    });
+  }
+
+  function nuevaPalabra(){
+    if(indicePalabra>=palabras.length){ 
+      puzzleCompleto(mensaje); 
+      return; 
+    }
+    palabraActual=palabras[indicePalabra]; 
+    cajon.textContent='';
+    mezclarLetras();
+  }
+
+  botonBorrar.addEventListener('click',()=>{
+    cajon.textContent='';
+    pool.querySelectorAll('.letter-cell').forEach(l=>l.style.visibility='visible');
+  });
+
+  nuevaPalabra();
+}
+
+// ===== Quiz =====
+function initQuiz(container,mensaje){
+  container.innerHTML='';
+  let qIndex=0;
+  function mostrarPregunta(){
+    if(qIndex>=quizzes.length){ puzzleCompleto("¡Completaste el quiz! 💖"); return;}
+    const q=quizzes[qIndex];
+    container.innerHTML='';
+    const preg=document.createElement('h3'); preg.textContent=q.pregunta;
+    container.appendChild(preg);
+    q.opciones.forEach((opt,i)=>{
+      const btn=document.createElement('button'); btn.textContent=opt; btn.style.margin='5px';
+      btn.addEventListener('click',()=>{ alert(q.mensajes[i]); if(i===q.correcta){qIndex++; mostrarPregunta();}});
+      container.appendChild(btn);
+    });
+  }
+  mostrarPregunta();
+}
+
+// ===== Galería =====
+const imgs=document.querySelectorAll('#momentos .galeria img');
+let imgIndex=0;
+document.getElementById('prevImg').addEventListener('click',()=>{
+  imgs[imgIndex].classList.remove('active');
+  imgIndex=(imgIndex-1+imgs.length)%imgs.length;
+  imgs[imgIndex].classList.add('active');
+});
+document.getElementById('nextImg').addEventListener('click',()=>{
+  imgs[imgIndex].classList.remove('active');
+  imgIndex=(imgIndex+1)%imgs.length;
+  imgs[imgIndex].classList.add('active');
+});
+imgs.forEach((img,i)=>{
+  img.addEventListener('click',(e)=>{
+    document.getElementById('lightbox').classList.add('show');
+    document.getElementById('lightboxImg').src=img.src;
+    document.getElementById('lightboxText').textContent=img.alt;
+  });
+});
+function cerrarLightbox(){document.getElementById('lightbox').classList.remove('show');}
+
+// Cargar puzzle inicial
+cargarPuzzle();
+</script>
+</body>
+</html>
